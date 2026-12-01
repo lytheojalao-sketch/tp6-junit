@@ -32,5 +32,36 @@ class TicketMachineTest {
 		// THEN La balance est mise à jour, les montants sont correctement additionnés
 		assertEquals(10 + 20, machine.getBalance(), "La balance n'est pas correctement mise à jour");
 	}
+	@Test 
+	//S3
+	void  MoneyInsufficient() {
+		machine.insertMoney(PRICE -4);
+		assertFalse(machine.printTicket(), "Pas de ticket, montant insufisant");
+	}
+	@Test 
+	//S4
+	void MoneySufficient(){
+	machine.insertMoney(PRICE);
+	assertTrue(machine.printTicket(), "Bon montant, ticket imprimé");
+	}
+
+	@Test 
+	//S5
+	void MoneyDecrement(){
+		machine.insertMoney(PRICE + 10);
+		machine.printTicket();
+		assertEquals(10, machine.getBalance(), "La balance doit être décrémentée du prix du ticket");
+	}
+	@Test 
+	//S6
+	void MoneyNotUpdate(){
+		machine.insertMoney(PRICE + 10);
+		assertEquals(0, machine.getTotal(), "Le total ne doit pas augmenter avant l'impression");
+		machine.printTicket();
+		assertEquals(PRICE, machine.getTotal(), "Le total doit être mis à jour avec le prix du ticket");
+	}
+	
+
+	
 
 }
