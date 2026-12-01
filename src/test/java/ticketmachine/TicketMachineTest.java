@@ -60,8 +60,36 @@ class TicketMachineTest {
 		machine.printTicket();
 		assertEquals(PRICE, machine.getTotal(), "Le total doit être mis à jour avec le prix du ticket");
 	}
-	
+	@Test
+	// S7 : refund() rend correctement la monnaie
+	void refundReturnsBalance() {
+		machine.insertMoney(20);
+		machine.insertMoney(15);
+		assertEquals(35, machine.refund(), "refund() doit retourner le montant de la balance");
+	}
 
-	
+	@Test
+	// S8 : refund() remet la balance à zéro
+	void refundResetsBalance() {
+		machine.insertMoney(50);
+		machine.refund();
+		assertEquals(0, machine.getBalance(), "La balance doit être remise à 0 après refund()");
+	}
+
+	@Test
+	// S9 : on ne peut pas insérer un montant négatif
+	void insertNegativeAmountThrowsException() {
+		assertThrows(IllegalArgumentException.class, () -> {
+			machine.insertMoney(-10);
+		}, "Insérer un montant négatif doit lever une IllegalArgumentException");
+	}
+
+	@Test
+	// S10 : on ne peut pas créer de machine qui délivre des tickets dont le prix est négatif
+	void negativePriceThrowsException() {
+		assertThrows(IllegalArgumentException.class, () -> {
+			new TicketMachine(-10);
+		}, "Créer une machine avec un prix négatif doit lever une IllegalArgumentException");
+	}
 
 }
